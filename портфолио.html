@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио — Кузнецов Максим Ильич</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --cyan: #00d4ff;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0b0;
+            --card-bg: rgba(255,255,255,0.04);
+            --border: rgba(0, 212, 255, 0.2);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.83rem;
+            padding: 7px 14px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            background: rgba(0,212,255,0.08);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--cyan);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            background: var(--cyan);
+        }
+
+        .hero-circle:nth-child(1) {
+            width: 600px; height: 600px;
+            top: -200px; right: -200px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .hero-circle:nth-child(2) {
+            width: 400px; height: 400px;
+            bottom: -150px; left: -100px;
+            animation: pulse 8s ease-in-out infinite reverse;
+        }
+
+        .hero-circle:nth-child(3) {
+            width: 200px; height: 200px;
+            top: 40%; left: 30%;
+            opacity: 0.04;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            color: var(--cyan);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-name {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-name span {
+            background: linear-gradient(135deg, var(--cyan), #7b61ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease 0.35s both;
+        }
+
+        .hero-spec {
+            font-size: 0.9rem;
+            color: var(--cyan);
+            opacity: 0.85;
+            margin-bottom: 36px;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.55s both;
+        }
+
+        .hero-tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.65s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), #7b61ff);
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,212,255,0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cyan);
+            padding: 14px 34px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0,212,255,0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0,212,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--cyan), transparent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(7px); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 20px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--cyan);
+            font-size: 0.73rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .section-label::before { content: '— '; }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+
+        .section-title span { color: var(--cyan); }
+
+        /* ===== ВИЗИТНАЯ КАРТОЧКА ===== */
+        #about {
+            background: var(--secondary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), #7b61ff);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), #7b61ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 auto 18px;
+            border: 3px solid rgba(0,212,255,0.3);
+        }
+
+        .about-name-big {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .about-role {
+            color: var(--cyan);
+            font-size: 0.82rem;
+            margin-bottom: 24px;
+        }
+
+        .about-info-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .about-info-list li {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+        }
+
+        .about-info-list li:last-child { border-bottom: none; }
+
+        .info-label {
+            color: var(--text-muted);
+            min-width: 90px;
+            font-size: 0.76rem;
+            letter-spacing: 0.04em;
+            padding-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .info-val {
+            color: var(--text-light);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .about-right h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .about-desc {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 28px;
+            line-height: 1.85;
+        }
+
+        .about-quote {
+            background: rgba(0,212,255,0.06);
+            border-left: 3px solid var(--cyan);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 28px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.2);
+            color: var(--cyan);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0,212,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-top: 56px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 26px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover { transform: translateY(-4px); }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--cyan), #7b61ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ===== СЕРТИФИКАТЫ ===== */
+        #certificates {
+            background: var(--primary);
+        }
+
+        .cert-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--text-muted);
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,212,255,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .cert-card[data-type="award"] { --tag-color: #ffd700; }
+        .cert-card[data-type="cert"]  { --tag-color: var(--cyan); }
+
+        .cert-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .cert-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .cert-card:hover .cert-img-wrap img { transform: scale(1.05); }
+
+        .cert-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cert-card:hover .cert-overlay { opacity: 1; }
+
+        .cert-overlay-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .cert-body {
+            padding: 18px 20px;
+        }
+
+        .cert-body h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .cert-body p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .cert-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.2);
+            color: var(--cyan);
+            padding: 3px 11px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .cert-tag.award {
+            background: rgba(255,215,0,0.08);
+            border-color: rgba(255,215,0,0.25);
+            color: #ffd700;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.open { display: flex; }
+
+        .lightbox-img-wrap {
+            max-width: 90vw;
+            max-height: 88vh;
+            position: relative;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .lightbox-close:hover { background: var(--cyan); color: var(--primary); }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 1.4rem;
+            padding: 14px 16px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .lightbox-nav:hover { background: rgba(0,212,255,0.25); }
+        .lightbox-nav.prev { left: 14px; }
+        .lightbox-nav.next { right: 14px; }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            padding: 5px 16px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            padding: 44px 20px;
+            text-align: center;
+        }
+
+        .footer-inner { max-width: 700px; margin: 0 auto; }
+
+        .footer-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+
+        .footer-info {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin: 18px 0;
+        }
+
+        .footer-copy { font-size: 0.73rem; color: var(--text-muted); }
+
+        /* ===== BACK TO TOP ===== */
+        .back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), #7b61ff);
+            color: #fff;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 998;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 20px rgba(0,212,255,0.4);
+        }
+
+        .back-top.visible { display: flex; }
+        .back-top:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,212,255,0.5); }
+
+        /* ===== REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 860px) {
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 0 16px; }
+
+            .hamburger { display: flex; }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                background: rgba(22,33,62,0.99);
+                flex-direction: column;
+                align-items: center;
+                padding: 18px;
+                gap: 4px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open { display: flex; }
+
+            .lightbox-nav.prev { left: 4px; }
+            .lightbox-nav.next { right: 4px; }
+
+            section { padding: 70px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== НАВИГАЦИЯ ===== -->
+<nav>
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">КМИ · Портфолио</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">О студенте</a></li>
+            <li><a href="#certificates">Сертификаты и награды</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+    <div class="hero-bg">
+        <div class="hero-circle"></div>
+        <div class="hero-circle"></div>
+        <div class="hero-circle"></div>
+        <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-badge">Портфолио обучающегося · ГБОУПО «СТЭТ»</div>
+        <h1 class="hero-name">
+            Кузнецов <span>Максим</span> Ильич
+        </h1>
+        <p class="hero-sub">Студент специальности</p>
+        <p class="hero-spec">09.02.07 · Информационные системы и программирование</p>
+        <div class="hero-tags">
+            <span class="hero-tag">🎓 Группа ИСП9-2</span>
+            <span class="hero-tag">📅 2022 — 2026</span>
+            <span class="hero-tag">💻 ИС и программирование</span>
+        </div>
+        <div class="hero-btns">
+            <a href="#about" class="btn-primary">О студенте</a>
+            <a href="#certificates" class="btn-outline">Сертификаты и награды</a>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">Прокрутите вниз</div>
+</section>
+
+<!-- ===== ВИЗИТНАЯ КАРТОЧКА ===== -->
+<section id="about">
+    <div class="section-inner">
+
+        <div class="reveal">
+            <span class="section-label">Раздел 1</span>
+            <h2 class="section-title">Визитная карточка <span>студента</span></h2>
+        </div>
+
+        <div class="about-grid">
+
+            <!-- Карточка -->
+            <div class="reveal">
+                <div class="about-card">
+                    <div class="avatar">КМ</div>
+                    <div class="about-name-big">Кузнецов Максим Ильич</div>
+                    <div class="about-role">Студент · ИСП9-2</div>
+                    <ul class="about-info-list">
+                        <li>
+                            <span class="info-label">Фамилия</span>
+                            <span class="info-val">Кузнецов</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Имя</span>
+                            <span class="info-val">Максим</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Отчество</span>
+                            <span class="info-val">Ильич</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Специальность</span>
+                            <span class="info-val">09.02.07 Информационные системы и программирование</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Учебная группа</span>
+                            <span class="info-val">ИСП9-2</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Учреждение</span>
+                            <span class="info-val">ГБОУПО «СТЭТ», г. Севастополь</span>
+                        </li>
+                        <li>
+                            <span class="info-label">Период обучения</span>
+                            <span class="info-val">2022 — 2026</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Правая часть -->
+            <div class="reveal" style="transition-delay:0.15s">
+                <h3 style="font-size:1.25rem;font-weight:700;margin-bottom:16px">О себе</h3>
+                <p class="about-desc">
+                    Студент специальности «Информационные системы и программирование» группы ИСП9-2
+                    Севастопольского торгово-экономического техникума. Обучаюсь с 2022 по 2026 год.
+                    Активно изучаю современные технологии разработки программного обеспечения,
+                    базы данных и информационные системы. Стремлюсь к постоянному профессиональному
+                    росту и освоению новых инструментов разработки.
+                </p>
+                <div class="about-quote">
+                    «Программирование — это не просто набор кода, это способ мышления и решения задач.»
+                </div>
+                <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase;font-size:0.78rem">Интересы и хобби</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">💻 Программирование</span>
+                    <span class="skill-tag">🌐 Веб-разработка</span>
+                    <span class="skill-tag">🤖 ИИ и ML</span>
+                    <span class="skill-tag">🔐 Кибербезопасность</span>
+                    <span class="skill-tag">📱 Мобильные приложения</span>
+                    <span class="skill-tag">🎮 Компьютерные игры</span>
+                    <span class="skill-tag">📚 Саморазвитие</span>
+                    <span class="skill-tag">🏃 Спорт</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-row">
+            <div class="stat-item reveal">
+                <span class="stat-num">12</span>
+                <div class="stat-label">Сертификатов и наград</div>
+            </div>
+            <div class="stat-item reveal" style="transition-delay:0.1s">
+                <span class="stat-num">4</span>
+                <div class="stat-label">Года обучения</div>
+            </div>
+            <div class="stat-item reveal" style="transition-delay:0.2s">
+                <span class="stat-num">09.02.07</span>
+                <div class="stat-label">Код специальности</div>
+            </div>
+            <div class="stat-item reveal" style="transition-delay:0.3s">
+                <span class="stat-num">ИСП9-2</span>
+                <div class="stat-label">Учебная группа</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== СЕРТИФИКАТЫ И НАГРАДЫ ===== -->
+<section id="certificates">
+    <div class="section-inner">
+
+        <div class="reveal">
+            <span class="section-label">Раздел 2</span>
+            <h2 class="section-title">Сертификаты <span>и награды</span></h2>
+        </div>
+
+        <div class="cert-filter reveal">
+            <button class="filter-btn active" data-filter="all">Все <span style="opacity:0.6">(12)</span></button>
+            <button class="filter-btn" data-filter="cert">📄 Сертификаты</button>
+            <button class="filter-btn" data-filter="award">🏆 Награды</button>
+        </div>
+
+        <div class="cert-grid" id="certGrid">
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(0)" style="transition-delay:0.00s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/525bdbf07e6256c8.png" alt="Сертификат 1" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №1</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(1)" style="transition-delay:0.05s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/459ba9617a3188a0.png" alt="Сертификат 2" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №2</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(2)" style="transition-delay:0.10s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/914707f0a82b0528.png" alt="Сертификат 3" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №3</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="award" onclick="openLightbox(3)" style="transition-delay:0.15s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/559c59cb6cbe60ac.jpeg" alt="Награда 1" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Наградной документ №1</h4>
+                    <p>Достижение в профессиональной или учебной деятельности</p>
+                    <span class="cert-tag award">🏆 Награда</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="award" onclick="openLightbox(4)" style="transition-delay:0.20s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/43e522a7e8dff0ed.jpeg" alt="Награда 2" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Наградной документ №2</h4>
+                    <p>Достижение в профессиональной или учебной деятельности</p>
+                    <span class="cert-tag award">🏆 Награда</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="award" onclick="openLightbox(5)" style="transition-delay:0.25s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/2d0fd1880279656f.jpeg" alt="Награда 3" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Наградной документ №3</h4>
+                    <p>Достижение в профессиональной или учебной деятельности</p>
+                    <span class="cert-tag award">🏆 Награда</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="award" onclick="openLightbox(6)" style="transition-delay:0.30s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/ee04c36510e50f5e.jpeg" alt="Награда 4" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Наградной документ №4</h4>
+                    <p>Достижение в профессиональной или учебной деятельности</p>
+                    <span class="cert-tag award">🏆 Награда</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(7)" style="transition-delay:0.35s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/2c2ba1ebb27dda70.png" alt="Сертификат 4" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №4</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(8)" style="transition-delay:0.40s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/add981e7fe8b0e04.png" alt="Сертификат 5" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №5</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(9)" style="transition-delay:0.45s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/9148b24ad7d62176.png" alt="Сертификат 6" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №6</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(10)" style="transition-delay:0.50s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/3d622f1acf655f38.png" alt="Сертификат 7" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №7</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+            <div class="cert-card reveal" data-type="cert" onclick="openLightbox(11)" style="transition-delay:0.55s">
+                <div class="cert-img-wrap">
+                    <img src="https://s.fotora.ru/0c8b24b430146176.png" alt="Сертификат 8" loading="lazy">
+                    <div class="cert-overlay"><div class="cert-overlay-icon">🔍</div></div>
+                </div>
+                <div class="cert-body">
+                    <h4>Сертификат об участии №8</h4>
+                    <p>Подтверждение профессиональных знаний и навыков</p>
+                    <span class="cert-tag">📄 Сертификат</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()" title="Закрыть">✕</button>
+    <button class="lightbox-nav prev" onclick="changeLightbox(-1)" title="Предыдущий">&#8592;</button>
+    <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Просмотр документа">
+    </div>
+    <button class="lightbox-nav next" onclick="changeLightbox(1)" title="Следующий">&#8594;</button>
+    <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-name">Кузнецов Максим Ильич</div>
+        <div class="footer-info">
+            Специальность: 09.02.07 — Информационные системы и программирование<br>
+            Группа ИСП9-2 · Период обучения: 2022 — 2026<br>
+            ГБОУПО «Севастопольский торгово-экономический техникум»
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-copy">
+            Портфолио обучающегося сформировано в соответствии с Положением о портфолио обучающихся ГБОУПО «СТЭТ»
+        </div>
+    </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<script>
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a =>
+        a.addEventListener('click', () => navLinks.classList.remove('open'))
+    );
+
+    // ===== SCROLL REVEAL =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ===== BACK TO TOP =====
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+        backTop.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // ===== LIGHTBOX =====
+    const images = [
+        'https://s.fotora.ru/525bdbf07e6256c8.png',
+        'https://s.fotora.ru/459ba9617a3188a0.png',
+        'https://s.fotora.ru/914707f0a82b0528.png',
+        'https://s.fotora.ru/559c59cb6cbe60ac.jpeg',
+        'https://s.fotora.ru/43e522a7e8dff0ed.jpeg',
+        'https://s.fotora.ru/2d0fd1880279656f.jpeg',
+        'https://s.fotora.ru/ee04c36510e50f5e.jpeg',
+        'https://s.fotora.ru/2c2ba1ebb27dda70.png',
+        'https://s.fotora.ru/add981e7fe8b0e04.png',
+        'https://s.fotora.ru/9148b24ad7d62176.png',
+        'https://s.fotora.ru/3d622f1acf655f38.png',
+        'https://s.fotora.ru/0c8b24b430146176.png'
+    ];
+
+    let currentIdx = 0;
+
+    function updateLightbox() {
+        document.getElementById('lightboxImg').src = images[currentIdx];
+        document.getElementById('lightboxCounter').textContent =
+            (currentIdx + 1) + ' / ' + images.length;
+    }
+
+    function openLightbox(idx) {
+        currentIdx = idx;
+        updateLightbox();
+        document.getElementById('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function changeLightbox(dir) {
+        currentIdx = (currentIdx + dir + images.length) % images.length;
+        updateLightbox();
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+        if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (!document.getElementById('lightbox').classList.contains('open')) return;
+        if (e.key === 'Escape')      closeLightbox();
+        if (e.key === 'ArrowLeft')   changeLightbox(-1);
+        if (e.key === 'ArrowRight')  changeLightbox(1);
+    });
+
+    // ===== FILTER =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            const cards  = document.querySelectorAll('.cert-card');
+            let visCount = 0;
+
+            cards.forEach(card => {
+                const show = filter === 'all' || card.dataset.type === filter;
+                card.style.display = show ? '' : 'none';
+                if (show) visCount++;
+            });
+        });
+    });
+
+    // ===== ACTIVE NAV HIGHLIGHT =====
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY + 80;
+        sections.forEach(sec => {
+            const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+            if (!link) return;
+            const inView = scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight;
+            link.style.color = inView ? 'var(--cyan)' : '';
+            link.style.background = inView ? 'rgba(0,212,255,0.08)' : '';
+        });
+    });
+</script>
+</body>
+</html>
